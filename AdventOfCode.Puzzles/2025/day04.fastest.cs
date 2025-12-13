@@ -1,5 +1,3 @@
-using CommunityToolkit.HighPerformance;
-
 namespace AdventOfCode.Puzzles._2025;
 
 [Puzzle(2025, 04, CodeType.Fastest)]
@@ -7,21 +5,33 @@ public partial class Day_04_Fastest : IPuzzle
 {
 	public (string, string) Solve(PuzzleInput input)
 	{
-		var stride = input.Span.IndexOf((byte)'\n');
-		var map = new Span2D<byte>(input.Bytes.ToArray(), 0, input.Bytes.Length / (stride + 1), stride, 1);
+		Span<byte> map = input.Bytes.ToArray();
+		var stride = map.IndexOf((byte)'\n') + 1;
+
+		Span<(int dx, int dy)> adjacent =
+		[
+			(-1, -stride),
+			(0, -stride),
+			(1, -stride),
+			(-1, 0),
+			(1, 0),
+			(-1, stride),
+			(0, stride),
+			(1, stride),
+		];
 
 		var queue1 = new HashSet<(int x, int y)>(2048);
 		var queue2 = new HashSet<(int x, int y)>(2048);
 
-		for (var y = 0; y < map.Height; y++)
+		for (var y = 0; y < map.Length; y += stride)
 		{
-			var line = map.GetRowSpan(y);
+			var line = map[y..(y + stride - 1)];
 
 			for (var x = 0; x < line.Length; x++)
 			{
 				if (
 					line[x] == '@'
-					&& CanAccessPaper(map, x, y)
+					&& CanAccessPaper(map, adjacent, stride, x, y)
 				)
 				{
 					queue1.Add((x, y));
@@ -29,8 +39,7 @@ public partial class Day_04_Fastest : IPuzzle
 			}
 		}
 
-		var part1 = queue1.Count;
-		var part2 = 0;
+		var part1 = queue1.Count; var part2 = 0;
 
 		while (queue1.Count > 0)
 		{
@@ -38,24 +47,24 @@ public partial class Day_04_Fastest : IPuzzle
 
 			(queue1, queue2) = (queue2, queue1);
 			foreach (var (x, y) in queue2)
-				map[y, x] = (byte)'.';
+				map[y + x] = (byte)'.';
 
 			foreach (var (x, y) in queue2)
 			{
-				foreach (var (ax, ay) in MapExtensions.Adjacent)
+				foreach (var (ax, ay) in adjacent)
 				{
 					if (
-						!(y + ay).Between(0, map.Height - 1)
-						|| !(x + ax).Between(0, map.Width - 1)
+						!(y + ay).Between(0, map.Length - 1)
+						|| !(x + ax).Between(0, stride - 1)
 					)
 					{
 						continue;
 					}
 
 					if (
-						map[y + ay, x + ax] == '@'
+						map[y + ay + x + ax] == '@'
 						&& !queue1.Contains((x + ax, y + ay))
-						&& CanAccessPaper(map, x + ax, y + ay)
+						&& CanAccessPaper(map, adjacent, stride, x + ax, y + ay)
 					)
 					{
 						queue1.Add((x + ax, y + ay));
@@ -69,22 +78,24 @@ public partial class Day_04_Fastest : IPuzzle
 		return (part1.ToString(), part2.ToString());
 
 		static bool CanAccessPaper(
-			Span2D<byte> map,
+			Span<byte> map,
+			Span<(int dx, int dy)> adjacent,
+			int stride,
 			int x, int y
 		)
 		{
 			var count = 0;
-			foreach (var (ax, ay) in MapExtensions.Adjacent)
+			foreach (var (ax, ay) in adjacent)
 			{
 				if (
-					!(y + ay).Between(0, map.Height - 1)
-					|| !(x + ax).Between(0, map.Width - 1)
+					!(y + ay).Between(0, map.Length - 1)
+					|| !(x + ax).Between(0, stride - 1)
 				)
 				{
 					continue;
 				}
 
-				if (map[y + ay, x + ax] == '@')
+				if (map[y + ay + x + ax] == '@')
 				{
 					count++;
 					if (count >= 4)

@@ -1,6 +1,5 @@
 using System.Buffers;
 using System.Runtime.Intrinsics.X86;
-using CommunityToolkit.HighPerformance;
 
 namespace AdventOfCode.Puzzles._2023;
 

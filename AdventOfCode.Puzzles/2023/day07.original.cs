@@ -6,23 +6,17 @@ public partial class Day_07_Original : IPuzzle
 {
 	public (string, string) Solve(PuzzleInput input)
 	{
-		var hands = input.Lines
+		var part1 = input.Lines
 			.Select(l => l.Split())
 			.Select(l => (hand: new Hand(l[0]), bid: int.Parse(l[1])))
 			.OrderBy(x => x.hand)
-			.ToList();
-
-		var part1 = hands
 			.Select((x, i) => (long)(i + 1) * x.bid)
 			.Sum();
 
-		hands = input.Lines
+		var part2 = input.Lines
 			.Select(l => l.Split())
 			.Select(l => (hand: new Hand(l[0], part1: false), bid: int.Parse(l[1])))
 			.OrderBy(x => x.hand)
-			.ToList();
-
-		var part2 = hands
 			.Select((x, i) => (long)(i + 1) * x.bid)
 			.Sum();
 
@@ -52,6 +46,7 @@ public partial class Day_07_Original : IPuzzle
 		{
 			_cards = hand.ToCharArray();
 			_part1 = part1;
+
 			var cards = _cards
 				.GroupBy(x => x, (x, g) => (card: x, count: g.Count(), order: s_p2CardOrder.IndexOf(x)))
 				.OrderByDescending(x => x.count)
@@ -68,7 +63,7 @@ public partial class Day_07_Original : IPuzzle
 				}
 			}
 
-			_handType = (cards[0].count, cards[1].count) switch
+			_handType = (cards[0].count, cards.Count == 1 ? 0 : cards[1].count) switch
 			{
 				(5, _) => HandType.FiveOfAKind,
 				(4, _) => HandType.FourOfAKind,

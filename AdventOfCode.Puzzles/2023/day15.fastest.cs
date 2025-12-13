@@ -1,7 +1,6 @@
-﻿using System.Numerics;
+using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
-using CommunityToolkit.HighPerformance;
 
 namespace AdventOfCode.Puzzles._2023;
 
@@ -17,8 +16,10 @@ public sealed partial class Day_15_Fastest : IPuzzle
 
 		var span = input.Span;
 		var part1 = 0;
-		foreach (var step in span[..^1].Tokenize((byte)','))
+		foreach (var stepRange in span[..^1].Split((byte)','))
 		{
+			var step = span[stepRange];
+
 			var hash = 0u;
 			var key = 0u;
 

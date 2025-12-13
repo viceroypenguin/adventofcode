@@ -4,10 +4,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-	<PackageReference Include="CommunityToolkit.HighPerformance" />
-  </ItemGroup>
-
-  <ItemGroup>
 	<ProjectReference Include="..\..\AdventOfCode.Common\AdventOfCode.Common.csproj" />
   </ItemGroup>
 </Project>
