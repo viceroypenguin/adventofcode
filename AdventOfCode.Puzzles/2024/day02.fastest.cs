@@ -39,7 +39,7 @@ public partial class Day_02_Fastest : IPuzzle
 		return (part1.ToString(), part2.ToString());
 	}
 
-	private static int IsSafe1(Span<int> levels)
+	private static int IsSafe1(ReadOnlySpan<int> levels)
 	{
 		static bool IsValid(int delta) => delta is >= 1 and <= 3;
 

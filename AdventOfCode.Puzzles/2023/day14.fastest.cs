@@ -50,7 +50,7 @@ public sealed partial class Day_14_Fastest : IPuzzle
 		return (part1.ToString(), part2.ToString());
 	}
 
-	private static int GetHashCode(Span<byte> map)
+	private static int GetHashCode(ReadOnlySpan<byte> map)
 	{
 		var code = new HashCode();
 		code.AddBytes(map);

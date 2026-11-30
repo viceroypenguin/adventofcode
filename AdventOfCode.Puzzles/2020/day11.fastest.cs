@@ -197,7 +197,7 @@ public class Day_11_Fastest : IPuzzle
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization | MethodImplOptions.AggressiveInlining)]
-	private static int FindGaps(Span<(int i, int j)> gaps, Span<byte> map, int lanes, int simdMapWidth, int height)
+	private static int FindGaps(Span<(int i, int j)> gaps, ReadOnlySpan<byte> map, int lanes, int simdMapWidth, int height)
 	{
 		var maxGap = -1;
 

@@ -58,7 +58,7 @@ public partial class Day_06_Fastest : IPuzzle
 		return (part1.ToString(), part2.ToString());
 	}
 
-	private static void ProcessOperation(ref long part1, ref long part2, Span<int> byRow, Span<int> byCol, int byRowIndex, int byColIndex, char operation)
+	private static void ProcessOperation(ref long part1, ref long part2, ReadOnlySpan<int> byRow, ReadOnlySpan<int> byCol, int byRowIndex, int byColIndex, char operation)
 	{
 		if (operation is '*')
 		{

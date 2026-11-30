@@ -7,7 +7,7 @@ public class Day_16_Original : IPuzzle
 {
 	public (string part1, string part2) Solve(PuzzleInput input)
 	{
-		var bits = input.Bytes
+		var bitStream = input.Bytes
 			.Select(b => b >= 'A' ? b - 'A' + 10 : b - '0')
 			.Batch(16)
 			.Select(g => g.Pad(16)
@@ -19,10 +19,10 @@ public class Day_16_Original : IPuzzle
 			var mask = (1UL << l) - 1;
 
 			var mod = (p & 63) + l;
-			var i = bits[p >> 6];
+			var i = bitStream[p >> 6];
 			if (mod > 64)
 			{
-				i = (i << 32) | (bits[(p >> 6) + 1] >> 32);
+				i = (i << 32) | (bitStream[(p >> 6) + 1] >> 32);
 				mod -= 32;
 			}
 

@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode.Puzzles._2021;
+namespace AdventOfCode.Puzzles._2021;
 
 [Puzzle(2021, 11, CodeType.Original)]
 public class Day_11_Original : IPuzzle
@@ -57,11 +57,11 @@ public class Day_11_Original : IPuzzle
 		var map = input.Bytes.GetIntMap();
 
 		// keep track of flashes over 100 steps
-		var flashes = 0;
+		var totalFlashes = 0;
 		for (var i = 0; i < 100; i++)
-			flashes += Step(map);
+			totalFlashes += Step(map);
 
-		var part1 = flashes.ToString();
+		var part1 = totalFlashes.ToString();
 
 		// reset to initial state
 		map = input.Bytes.GetIntMap();
@@ -71,9 +71,9 @@ public class Day_11_Original : IPuzzle
 		for (var i = 1; ; i++)
 		{
 			// run step
-			flashes = Step(map);
+			totalFlashes = Step(map);
 			// if entire map flashed...
-			if (flashes == mapSize)
+			if (totalFlashes == mapSize)
 			{
 				// print and we're done.
 				var part2 = i.ToString();

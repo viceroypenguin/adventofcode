@@ -85,7 +85,7 @@ public class Day_05_Fastest : IPuzzle
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization | MethodImplOptions.AggressiveInlining)]
-	private static int GetParameter(Span<int> instructions, int ip, int parameter)
+	private static int GetParameter(ReadOnlySpan<int> instructions, int ip, int parameter)
 	{
 		var value = instructions[ip + parameter];
 		return GetParameterMode(instructions[ip], parameter) != 0
@@ -124,14 +124,14 @@ public class Day_05_Fastest : IPuzzle
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization | MethodImplOptions.AggressiveInlining)]
-	private static void DoOutputInstruction(Span<int> instructions, ref int ip, ref int progOutput)
+	private static void DoOutputInstruction(ReadOnlySpan<int> instructions, ref int ip, ref int progOutput)
 	{
 		progOutput = GetParameter(instructions, ip, 1);
 		ip += 2;
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization | MethodImplOptions.AggressiveInlining)]
-	private static void DoJumpTrueInstruction(Span<int> instructions, ref int ip)
+	private static void DoJumpTrueInstruction(ReadOnlySpan<int> instructions, ref int ip)
 	{
 		var num1 = GetParameter(instructions, ip, 1);
 		var num2 = GetParameter(instructions, ip, 2);
@@ -139,7 +139,7 @@ public class Day_05_Fastest : IPuzzle
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveOptimization | MethodImplOptions.AggressiveInlining)]
-	private static void DoJumpFalseInstruction(Span<int> instructions, ref int ip)
+	private static void DoJumpFalseInstruction(ReadOnlySpan<int> instructions, ref int ip)
 	{
 		var num1 = GetParameter(instructions, ip, 1);
 		var num2 = GetParameter(instructions, ip, 2);

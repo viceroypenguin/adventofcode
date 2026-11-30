@@ -65,7 +65,7 @@ public partial class Day_14_Fastest : IPuzzle
 		return (x, y);
 	}
 
-	private static int RunSand(Span<Line> lines, int maxY, bool p2)
+	private static int RunSand(ReadOnlySpan<Line> lines, int maxY, bool p2)
 	{
 		maxY += 2;
 		var maxX = 510 + maxY;

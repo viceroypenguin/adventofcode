@@ -116,7 +116,7 @@ public class Day_2017_13_Fastest : IPuzzle
 		return (partA, partB);
 	}
 
-	private static int GetLayer(Span<ModMask> span, int i, uint cycleLength)
+	private static int GetLayer(ReadOnlySpan<ModMask> span, int i, uint cycleLength)
 	{
 		while (span[i].CycleLength != 0 && span[i].CycleLength != cycleLength)
 			i++;

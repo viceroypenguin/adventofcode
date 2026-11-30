@@ -75,7 +75,7 @@ public sealed partial class Day_13_Fastest : IPuzzle
 		}
 	}
 
-	private static int FindReflection(Span<uint> data)
+	private static int FindReflection(ReadOnlySpan<uint> data)
 	{
 		var cnt = (uint)data.Length;
 		var prev = data[0];
@@ -94,7 +94,7 @@ public sealed partial class Day_13_Fastest : IPuzzle
 		return -1;
 	}
 
-	private static bool VerifyReflection(Span<uint> data, int i)
+	private static bool VerifyReflection(ReadOnlySpan<uint> data, int i)
 	{
 		var max = Math.Min(i, data.Length - i);
 		for (var j = 1; j < max; j++)
@@ -106,7 +106,7 @@ public sealed partial class Day_13_Fastest : IPuzzle
 		return true;
 	}
 
-	private static int FindSmudgeReflection(Span<uint> data)
+	private static int FindSmudgeReflection(ReadOnlySpan<uint> data)
 	{
 		var cnt = (uint)data.Length;
 		var prev = data[0];
@@ -126,7 +126,7 @@ public sealed partial class Day_13_Fastest : IPuzzle
 		return -1;
 	}
 
-	private static bool VerifySmudgeReflection(Span<uint> data, int i, bool smudge)
+	private static bool VerifySmudgeReflection(ReadOnlySpan<uint> data, int i, bool smudge)
 	{
 		var max = Math.Min(i, data.Length - i);
 		for (var j = 1; j < max; j++)

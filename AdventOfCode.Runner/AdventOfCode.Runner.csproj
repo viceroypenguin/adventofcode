@@ -33,6 +33,7 @@
 	<ProjectReference Include="..\AdventOfCode.Puzzles\2023\AdventOfCode.Puzzles.2023.csproj" />
 	<ProjectReference Include="..\AdventOfCode.Puzzles\2024\AdventOfCode.Puzzles.2024.csproj" />
 	<ProjectReference Include="..\AdventOfCode.Puzzles\2025\AdventOfCode.Puzzles.2025.csproj" />
+	<ProjectReference Include="..\AdventOfCode.Puzzles\2026\AdventOfCode.Puzzles.2026.csproj" />
   </ItemGroup>
 
 </Project>
