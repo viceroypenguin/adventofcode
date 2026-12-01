@@ -5,9 +5,22 @@ public class Day_01_Original : IPuzzle
 {
 	public (string, string) Solve(PuzzleInput input)
 	{
-		var part1 = string.Empty;
+		var groups = input.Lines
+			.Select(int.Parse)
+			.GroupBy(x => x)
+			.ToList();
 
-		var part2 = string.Empty;
+		var part1 = groups
+			.OrderByDescending(x => x.Count())
+			.Take(3)
+			.Aggregate(1L, (a, b) => a * b.Key)
+			.ToString();
+
+		var part2 = groups
+			.OrderBy(x => x.Count())
+			.Take(3)
+			.Aggregate(1L, (a, b) => a * b.Key)
+			.ToString();
 
 		return (part1, part2);
 	}
