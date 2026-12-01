@@ -7,17 +7,17 @@ public class Day_01_Original : IPuzzle
 	{
 		var groups = input.Lines
 			.Select(int.Parse)
-			.GroupBy(x => x)
+			.CountBy(x => x)
 			.ToList();
 
 		var part1 = groups
-			.OrderByDescending(x => x.Count())
+			.OrderByDescending(x => x.Value)
 			.Take(3)
 			.Aggregate(1L, (a, b) => a * b.Key)
 			.ToString();
 
 		var part2 = groups
-			.OrderBy(x => x.Count())
+			.OrderBy(x => x.Value)
 			.Take(3)
 			.Aggregate(1L, (a, b) => a * b.Key)
 			.ToString();
