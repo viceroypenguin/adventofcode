@@ -4,7 +4,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-	<PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+	<PackageVersion Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
 	<PackageVersion Include="docopt.net" Version="0.8.3" />
 	<PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
 	<PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
